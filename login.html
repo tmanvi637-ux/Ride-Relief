@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+    <div class="container">
+        <div class="form-container">
+            <h2>Register</h2>
+            <form id="registrationForm">
+                <div class="form-group">
+                    <label for="fullname">Full Name</label>
+                    <input type="text" id="fullname" name="fullname" required>
+                </div>
+                <div class="form-group">
+                    <label for="dob">Date of Birth</label>
+                    <input type="date" id="dob" name="dob" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email ID</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                <div class="form-group remember-me">
+                    <input type="checkbox" id="remember" name="remember">
+                    <label for="remember">Remember Me</label>
+                </div>
+                <button type="button" id="DataBtn">Register</button>
+                <button type="button" id="viewDataBtn">View Data</button>
+                <p class="signin">Already have an account? <a href="login.html">Sign in</a></p>
+                <p class="signin">Click here to go back to Home page <a href="index.html">Home</a></p>
+            </form>
+        </div>
+    </div>
+    <script>
+        const databtn = document.querySelector('#DataBtn');
+        const viewDataBtn = document.querySelector('#viewDataBtn');
+        let dataArr = JSON.parse(localStorage.getItem('data')) || [];
+
+        function dataToObj() {
+            const name = document.querySelector('#fullname').value;
+            const dob = document.querySelector('#dob').value;
+            const email = document.querySelector('#email').value;
+            const password = document.querySelector('#password').value;
+
+            if (name && dob && email && password) {
+                const data = {
+                    name: name,
+                    dob: dob,
+                    email: email,
+                    password: password
+                };
+
+                dataArr.push(data);
+                localStorage.setItem('data', JSON.stringify(dataArr));
+                alert('Data Submitted!');
+                document.getElementById('registrationForm').reset(); 
+            } else {
+                alert('All details are required!');
+            }
+        }
+
+        databtn.addEventListener("click", dataToObj);
+
+        viewDataBtn.addEventListener("click", () => {
+            window.location.href = "login_table.html"; 
+        });
+    </script>
+</body>
+</html>

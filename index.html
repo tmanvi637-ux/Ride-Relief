@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Front Page</title>
+    <link rel="stylesheet" href="index.css">
+    <link href="https://fonts.googleapis.com/css?family=Raleway:900" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+</head>
+  <body>
+    <header>
+      <nav>
+        <main>
+        <div class="logo">
+          <img src="https://media1.thehungryjpeg.com/thumbs2/ori_3807385_nxxi2d8hk9w2dz16c0tphdxvmv3g0l880021pv04_monogram-rr-logo-design.jpg" />
+        </div>
+        <div class="icon">
+          <span class="toggle">☰</span>
+        </div>
+        <ul class="list-item">
+          <li><a href="service.html">Aspects</a></li>
+          <li><a href="sign.html">Register</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#contact">Contact Us</a></li>
+          <li><a href="imageslider.html">Reviews</a></li>
+          <li><a href="map.html">Location</a></li>
+          <li><a href="feedback.html">Feedback</a></li>
+        </ul>
+      </nav>
+    </header>
+   <div  class="content">
+            <video controlslist="nodownload" preload="true" playsinline autoplay loop muted disablepictureinpicture
+                poster="https://trioangleblog.s3-us-west-2.amazonaws.com/newtrioangle/images/tow-truck-script/banner_video.webp?format=webp"
+                style="opacity: 1;">
+                <source
+                    src="https://trioangleblog.s3-us-west-2.amazonaws.com/newtrioangle/images/tow-truck-script/banner_video.mp4"
+                    type="video/mp4">
+            </video>
+        </div>
+        <div class="text-overlay">
+          <h1 class="overlay-text">ANYTIME, ANYWHERE.</h1>
+          <h1 class="overlay-text">WE WILL BE THERE.</h1>
+      </div>
+  </div>
+
+    <div id="about" class="about">
+     
+        <h1>About Us</h1>
+        <p style="font-weight: bold">
+          RRelief is a leading platform...
+          </p>
+        <div class="about-info">
+            <div class="about-img">
+               <img src="https://www.bestroadsideservice.com/wp-content/uploads/2018/12/roadside-assistance-coverage-1024x512.jpg">
+            </div>
+            <div>
+            <p> "Ride Relief" is more than just a service; it is a commitment to ensuring safety, convenience, and peace of mind for drivers. Our app offer a seamless and efficient solution for various roadside issues, including flat tires, key lock out, fuel related problems, towing, jump start, plug fault, heating problems, car repair. "Ride Relief" is dedicated to transforming road emergencies into manageable situations, allowing users to continue their journey with minimal disruption.
+            </p>
+            </div>
+        </div>
+     
+      </div>
+
+      <div class="text-container">
+        <h1>RRELIEF</h1>
+      </div>
+
+      <div id="contact" class="contact-us">
+      
+        <h1>Contact Us</h1>
+        <br>
+        <p>John Doe 1234 Maple Lane Faketown, FL 12345, India</p>
+        <p>jondoe@gmail.com</p>
+        <p>9588XXXXXX</p>
+      
+      </div>
+      </main>
+
+
+      <footer>
+          <div class="logos">
+            <img src="https://media1.thehungryjpeg.com/thumbs2/ori_3807385_nxxi2d8hk9w2dz16c0tphdxvmv3g0l880021pv04_monogram-rr-logo-design.jpg" />
+          </div>
+          <p id="foot">Copyright 2024 Ride Relief. All Rights Reserved</p>
+          <ul class="li-item">
+            <li>Follow Us:</li>
+            <li><a href="#" class="fa fa-facebook"></a></li>
+            <li><a href="#" class="fa fa-twitter"></a></li>
+            <li><a href="#" class="fa fa-whatsapp"></a></li>
+          </ul>
+      </footer>
+
+   
+
+     
+      <script>
+        const texts = [
+            "ANYTIME, ANYWHERE.",
+            "WE WILL BE THERE.",
+            "Your Comfort is Our Priority.",
+            "Always Ready to Assist You.",
+            "Don't let a breakdown.",
+            "Break your spirit - call us!.",
+            "Where ever the road takes you.",
+            "we will be there!.",
+            "When trouble strikes.",
+            "we respond!."
+        ];
+
+        let index = 0;
+        const overlayTextElements = document.querySelectorAll('.overlay-text');
+
+        function changeText() {
+            return new Promise((resolve) => {
+                overlayTextElements.forEach((el, i) => {
+                    el.textContent = texts[(index + i) % texts.length];
+                });
+                index += overlayTextElements.length;
+                resolve();
+            });
+        }
+
+        setInterval(() => {
+            changeText();
+        }, 3000); 
+
+
+
+        
+    </script>
+          
+  
+
+
+        
+
+
+</body>
+
+</html>

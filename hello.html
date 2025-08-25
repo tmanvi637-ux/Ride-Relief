@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Service Request Form</title>
+    <link rel="stylesheet" href="hello.css">
+</head>
+<body>
+    <div class="container">
+        <h1 class="form-title">Access Services</h1>
+        <form id="serviceForm">
+            <div class="content">
+                <div class="input-box">
+                    <label for="name">Owner Full Name</label>
+                    <input type="text" id="name" placeholder="Enter full name" name="name" required>
+                </div>
+                <div class="input-box">
+                    <label for="number">Owner Phone Number</label>
+                    <input type="number" id="number" placeholder="Enter phone number" name="number" required>
+                </div>
+                <div class="input-box">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" placeholder="Enter email id" name="email" required>
+                </div>
+                <div class="input-box">
+                    <label for="vtype">Vehicle Type</label>
+                    <input type="text" id="vtype" placeholder="Enter the type of vehicle" name="vtype" required>
+                </div>
+                <div class="input-box">
+                    <label for="vmodel">Vehicle Model</label>
+                    <input type="text" id="vmodel" placeholder="Enter the model of your vehicle" name="vmodel" required>
+                </div>
+                <div class="input-box">
+                    <label for="vrnumber">Vehicle Registration Number</label>
+                    <input type="text" id="vrnumber" placeholder="Enter registration number" name="vrnumber" required>
+                </div>
+                <div class="input-box">
+                    <label>Address</label>
+                    <textarea rows="3" cols="30" id="address" name="address" required></textarea>
+                </div>
+                <div class="input-box">
+                    <label for="services">Services</label>
+                    <select id="services" name="services" required>
+                        <option value="towing">Car Towing</option>
+                        <option value="repair">Instant Car Repair</option>
+                        <option value="jumpstart">Battery Jumpstart</option>
+                        <option value="tyre">Tyre Punctures</option>
+                    </select>
+                </div>
+                <div class="button-container">
+                    <button id="DataBtn" type="button">Request</button>
+                    <button id="viewDataBtn" type="button">View Data</button>
+                </div>
+                <div class="button-container">
+                    <button><a href="index.html">Home</a></button>
+                    <button><a href="payment.html">Payment</a></button>
+                </div>
+            </div>
+        </form>
+    </div>
+    <script>
+        const databtn = document.querySelector('#DataBtn');
+        const viewDataBtn = document.querySelector('#viewDataBtn');
+        let dataArr = JSON.parse(localStorage.getItem('data')) || [];
+
+        function dataToObj() {
+            const name = document.querySelector('#name').value;
+            const number = document.querySelector('#number').value;
+            const email = document.querySelector('#email').value;
+            const vtype = document.querySelector('#vtype').value;
+            const vmodel = document.querySelector('#vmodel').value;
+            const vrnumber = document.querySelector('#vrnumber').value;
+            const address = document.querySelector('#address').value;
+            const services = document.querySelector('#services').value;
+
+
+            if (name && number && email && vtype && vmodel && vrnumber && address && services) {
+                const data = {
+                    name: name,
+                    number: number,
+                    email: email,
+                    vtype: vtype,
+                    vmodel: vmodel,
+                    vrnumber: vrnumber,
+                    address: address,
+                    services: services
+                };
+
+                dataArr.push(data);
+                localStorage.setItem('data', JSON.stringify(dataArr));
+                alert('Data Submitted!');
+                document.getElementById('serviceForm').reset();
+            } else {
+                alert('All details are required!');
+            }
+        }
+
+        databtn.addEventListener("click", dataToObj);
+
+        viewDataBtn.addEventListener("click", () => {
+            window.location.href = "hello_table.html"; 
+        });
+    </script>
+</body>
+</html>
